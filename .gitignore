@@ -1,0 +1,41 @@
+# SDK de DigitalPersona (archivos grandes)
+dp.websdk.client.bundle.js
+*.wasm
+
+# Huellas capturadas (datos sensibles)
+capturas/
+*.fpt
+*.png
+*.jpg
+*.jpeg
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+
+# Logs
+*.log
+logs/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Temporales
+tmp/
+temp/
+*.tmp

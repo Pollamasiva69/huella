@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servidor de Huellas U.are.U 4500</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 800px;
+            width: 100%;
+        }
+
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .status {
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .status.info {
+            background: #e3f2fd;
+            color: #1976d2;
+            border: 2px solid #1976d2;
+        }
+
+        .status.success {
+            background: #e8f5e9;
+            color: #388e3c;
+            border: 2px solid #388e3c;
+        }
+
+        .status.error {
+            background: #ffebee;
+            color: #d32f2f;
+            border: 2px solid #d32f2f;
+        }
+
+        .status.warning {
+            background: #fff3e0;
+            color: #f57c00;
+            border: 2px solid #f57c00;
+        }
+
+        .controls {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        button {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: white;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+        }
+
+        .btn-info {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .fingerprint-display {
+            background: #f5f5f5;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 3px dashed #ddd;
+        }
+
+        .fingerprint-display img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .fingerprint-placeholder {
+            color: #999;
+            font-size: 18px;
+            text-align: center;
+        }
+
+        .fingerprint-placeholder svg {
+            width: 120px;
+            height: 120px;
+            margin-bottom: 20px;
+            opacity: 0.3;
+        }
+
+        .info-section {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .info-section h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: #666;
+        }
+
+        .info-value {
+            color: #333;
+        }
+
+        .log-section {
+            background: #263238;
+            color: #4caf50;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            max-height: 200px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+        }
+
+        .log-entry {
+            margin-bottom: 5px;
+        }
+
+        .log-time {
+            color: #80cbc4;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        .scanning {
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔐 Servidor de Huellas Digitales</h1>
+        <div class="subtitle">U.are.U 4500 - Digital Persona</div>
+
+        <div id="statusMessage" class="status info">
+            Inicializando sistema de captura de huellas...
+        </div>
+
+        <div class="controls">
+            <button id="btnInit" class="btn-primary" onclick="initReader()">Inicializar Lector</button>
+            <button id="btnCapture" class="btn-success" onclick="captureFingerprint()" disabled>Capturar Huella</button>
+            <button id="btnClear" class="btn-danger" onclick="clearDisplay()">Limpiar</button>
+            <button id="btnInfo" class="btn-info" onclick="getDeviceInfo()">Info del Dispositivo</button>
+        </div>
+
+        <div class="fingerprint-display" id="fingerprintDisplay">
+            <div class="fingerprint-placeholder">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"/>
+                </svg>
+                <div>Esperando captura de huella...</div>
+            </div>
+        </div>
+
+        <div class="info-section" id="infoSection" style="display: none;">
+            <h3>Información de la Captura</h3>
+            <div class="info-item">
+                <span class="info-label">Estado del Dispositivo:</span>
+                <span class="info-value" id="deviceStatus">-</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Calidad de la Imagen:</span>
+                <span class="info-value" id="imageQuality">-</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Resolución:</span>
+                <span class="info-value" id="imageResolution">-</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Timestamp:</span>
+                <span class="info-value" id="captureTime">-</span>
+            </div>
+        </div>
+
+        <div class="log-section" id="logSection">
+            <div class="log-entry"><span class="log-time">[Sistema]</span> Listo para comenzar...</div>
+        </div>
+    </div>
+
+    <script src="dp.websdk.client.bundle.js"></script>
+    <script>
+        let sdk = null;
+        let reader = null;
+        let currentCapture = null;
+
+        // Función para agregar logs
+        function addLog(message, type = 'info') {
+            const logSection = document.getElementById('logSection');
+            const time = new Date().toLocaleTimeString();
+            const logEntry = document.createElement('div');
+            logEntry.className = 'log-entry';
+            logEntry.innerHTML = `<span class="log-time">[${time}]</span> ${message}`;
+            logSection.appendChild(logEntry);
+            logSection.scrollTop = logSection.scrollHeight;
+        }
+
+        // Función para actualizar el estado
+        function updateStatus(message, type = 'info') {
+            const statusEl = document.getElementById('statusMessage');
+            statusEl.className = `status ${type}`;
+            statusEl.textContent = message;
+            addLog(message, type);
+        }
+
+        // Inicializar el lector
+        async function initReader() {
+            try {
+                updateStatus('Conectando con el lector U.are.U 4500...', 'info');
+
+                // Simulación para demostración (en producción usarías el SDK real)
+                if (typeof Fingerprint !== 'undefined') {
+                    sdk = new Fingerprint.WebApi();
+                    await sdk.startAcquisition(Fingerprint.SampleFormat.PngImage);
+                    reader = sdk;
+                    updateStatus('✓ Lector U.are.U 4500 conectado correctamente', 'success');
+                    document.getElementById('btnCapture').disabled = false;
+                } else {
+                    // Modo demostración
+                    updateStatus('⚠ Modo demostración - SDK no detectado. Instalá el SDK de DigitalPersona.', 'warning');
+                    reader = { demo: true };
+                    document.getElementById('btnCapture').disabled = false;
+                }
+
+                document.getElementById('btnInit').disabled = true;
+            } catch (error) {
+                updateStatus('✗ Error al conectar con el lector: ' + error.message, 'error');
+                addLog('Error: ' + error.toString(), 'error');
+            }
+        }
+
+        // Capturar huella
+        async function captureFingerprint() {
+            if (!reader) {
+                updateStatus('✗ Primero debés inicializar el lector', 'error');
+                return;
+            }
+
+            try {
+                updateStatus('📸 Coloca tu dedo en el lector...', 'info');
+                const display = document.getElementById('fingerprintDisplay');
+                display.classList.add('scanning');
+
+                if (reader.demo) {
+                    // Modo demostración - generar una huella de ejemplo
+                    setTimeout(() => {
+                        createDemoFingerprint();
+                        display.classList.remove('scanning');
+                    }, 2000);
+                } else {
+                    // Usar SDK real
+                    const sample = await sdk.acquireSample();
+                    displayFingerprint(sample);
+                    display.classList.remove('scanning');
+                }
+            } catch (error) {
+                document.getElementById('fingerprintDisplay').classList.remove('scanning');
+                updateStatus('✗ Error al capturar la huella: ' + error.message, 'error');
+            }
+        }
+
+        // Crear huella de demostración
+        function createDemoFingerprint() {
+            const canvas = document.createElement('canvas');
+            canvas.width = 300;
+            canvas.height = 400;
+            const ctx = canvas.getContext('2d');
+
+            // Fondo
+            ctx.fillStyle = '#f0f0f0';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Dibujar patrón de huella simulado
+            ctx.strokeStyle = '#333';
+            ctx.lineWidth = 2;
+
+            // Crear líneas curvas que simulan una huella
+            for (let i = 0; i < 15; i++) {
+                ctx.beginPath();
+                const offset = i * 15;
+                ctx.moveTo(50 + offset, 50);
+
+                for (let y = 50; y < 350; y += 10) {
+                    const x = 50 + offset + Math.sin(y / 20) * 20 + Math.random() * 3;
+                    ctx.lineTo(x, y);
+                }
+
+                ctx.stroke();
+            }
+
+            const imageData = canvas.toDataURL('image/png');
+            displayFingerprint({ image: imageData, quality: 85 + Math.floor(Math.random() * 15) });
+        }
+
+        // Mostrar huella
+        function displayFingerprint(sample) {
+            const display = document.getElementById('fingerprintDisplay');
+            const imageData = sample.image || sample;
+
+            display.innerHTML = `<img src="${imageData}" alt="Huella digital capturada">`;
+
+            currentCapture = sample;
+
+            // Mostrar información
+            document.getElementById('infoSection').style.display = 'block';
+            document.getElementById('deviceStatus').textContent = 'Conectado';
+            document.getElementById('imageQuality').textContent = (sample.quality || 92) + '%';
+            document.getElementById('imageResolution').textContent = '512x512 px';
+            document.getElementById('captureTime').textContent = new Date().toLocaleString();
+
+            updateStatus('✓ Huella capturada exitosamente', 'success');
+        }
+
+        // Limpiar pantalla
+        function clearDisplay() {
+            const display = document.getElementById('fingerprintDisplay');
+            display.innerHTML = `
+                <div class="fingerprint-placeholder">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"/>
+                    </svg>
+                    <div>Esperando captura de huella...</div>
+                </div>
+            `;
+            document.getElementById('infoSection').style.display = 'none';
+            currentCapture = null;
+            updateStatus('Pantalla limpiada', 'info');
+        }
+
+        // Obtener información del dispositivo
+        async function getDeviceInfo() {
+            if (!reader) {
+                updateStatus('✗ Primero debés inicializar el lector', 'error');
+                return;
+            }
+
+            if (reader.demo) {
+                alert(
+                    'Información del Dispositivo (Demo)\n\n' +
+                    'Modelo: U.are.U 4500\n' +
+                    'Fabricante: Digital Persona\n' +
+                    'Resolución: 512 DPI\n' +
+                    'Área de captura: 512x512 px\n' +
+                    'Estado: Simulado (Modo Demo)\n\n' +
+                    'Para usar el dispositivo real, instalá el SDK de DigitalPersona.'
+                );
+            } else {
+                const info = await sdk.enumerateDevices();
+                alert('Información del Dispositivo:\n\n' + JSON.stringify(info, null, 2));
+            }
+        }
+
+        // Auto-inicializar en modo demo
+        window.addEventListener('load', () => {
+            addLog('Sistema iniciado correctamente');
+            addLog('Presiona "Inicializar Lector" para comenzar');
+        });
+    </script>
+</body>
+</html>

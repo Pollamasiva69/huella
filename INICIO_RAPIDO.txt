@@ -1,0 +1,100 @@
+═══════════════════════════════════════════════════════════════════════
+  🔐 SERVIDOR DE HUELLAS U.ARE.U 4500 - INICIO RÁPIDO
+═══════════════════════════════════════════════════════════════════════
+
+📋 REQUISITOS MÍNIMOS:
+   ✓ Windows 7 o superior
+   ✓ Python 3.x instalado
+   ✓ Navegador web (Chrome recomendado)
+
+═══════════════════════════════════════════════════════════════════════
+
+🚀 OPCIÓN 1: INICIO RÁPIDO (Modo Demostración)
+
+   1. Doble clic en: servidor.bat
+   2. Se abrirá tu navegador automáticamente
+   3. Click en "Inicializar Lector"
+   4. Click en "Capturar Huella"
+   5. Verás una huella de ejemplo
+
+═══════════════════════════════════════════════════════════════════════
+
+🔧 OPCIÓN 2: CON HARDWARE REAL (U.are.U 4500)
+
+   ANTES de iniciar:
+
+   1. Instalá el SDK de DigitalPersona
+      → Ver: INSTALACION_SDK.md
+
+   2. Copiá el archivo: dp.websdk.client.bundle.js
+      a esta carpeta
+
+   3. Conectá el lector U.are.U 4500 al USB
+
+   LUEGO:
+
+   4. Doble clic en: servidor.bat
+   5. En el navegador, click "Inicializar Lector"
+   6. Debería decir: "Lector conectado" (sin "modo demo")
+   7. Click "Capturar Huella"
+   8. Colocá tu dedo en el sensor
+   9. ¡Listo!
+
+═══════════════════════════════════════════════════════════════════════
+
+📖 ARCHIVOS IMPORTANTES:
+
+   servidor.bat              → Inicia el servidor (Windows)
+   servidor.py               → Servidor Python
+   index.html                → Aplicación web
+   README.md                 → Documentación completa
+   INSTALACION_SDK.md        → Guía del SDK
+
+═══════════════════════════════════════════════════════════════════════
+
+❓ PROBLEMAS COMUNES:
+
+   ❌ "Python no encontrado"
+      → Instalá Python: https://www.python.org/downloads/
+      → Marcá "Add Python to PATH" al instalar
+
+   ❌ "Puerto en uso"
+      → Cerrá otros programas
+      → O cambiá el puerto en servidor.py (línea 14)
+
+   ❌ "Modo demostración - SDK no detectado"
+      → Es normal si no instalaste el SDK
+      → Para usar el hardware, seguí INSTALACION_SDK.md
+
+   ❌ El lector no se detecta
+      → Verificá drivers en Administrador de dispositivos
+      → Reconectá el USB
+      → Instalá el SDK completo
+
+═══════════════════════════════════════════════════════════════════════
+
+🌐 URLs:
+
+   Local:           http://localhost:8080
+   Alternativa:     http://127.0.0.1:8080
+
+═══════════════════════════════════════════════════════════════════════
+
+⏹️  Para detener el servidor: Ctrl + C en la ventana del servidor
+
+═══════════════════════════════════════════════════════════════════════
+
+💡 PRÓXIMOS PASOS:
+
+   1. Probá en modo demostración
+   2. Leé el README.md completo
+   3. Si tenés el hardware, instalá el SDK
+   4. Personalizá la interfaz editando index.html
+
+═══════════════════════════════════════════════════════════════════════
+
+📧 SOPORTE: Ver sección de troubleshooting en README.md
+
+═══════════════════════════════════════════════════════════════════════
+
+              ¡Disfrutá capturando huellas! 👆🔐
